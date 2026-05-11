@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gipfeldialog Altaussee 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:   #1C3B5A;
+      --green-mid:    #2B6CA3;
+      --green-light:  #3D8BC4;
+      --gold:         #B8965A;
+      --gold-light:   #D4B07A;
+      --stone:        #F4EFE6;
+      --stone-dark:   #E8DFD0;
+      --white:        #FAFAF8;
+      --text-dark:    #1A1A18;
+      --text-mid:     #4A4A42;
+      --text-light:   #7A7A72;
+      --radius:       4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 5vw;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+      display: block;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--green-deep); }
+
+    .nav-cta {
+      background: var(--green-deep);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: var(--radius);
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--green-mid) !important; color: var(--white) !important; }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(to bottom, rgba(15, 28, 45, 0.3) 0%, rgba(15, 28, 45, 0.65) 60%, rgba(15, 28, 45, 0.92) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('Bergaussicht.jpg') center/cover no-repeat;
+      filter: saturate(1.6) contrast(1.15) brightness(1.05);
+      z-index: -1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.75rem;
+      background: rgba(15, 32, 22, 0.45);
+    }
+
+    .hero-content {
+      padding: 0 5vw 8rem;
+      max-width: 820px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(244, 239, 230, 0.8);
+      max-width: 560px;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .hero-meta-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hero-meta-value {
+      font-size: 1rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--green-deep);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(184, 150, 90, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(244, 239, 230, 0.5);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(244, 239, 230, 0.08);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 5vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(244, 239, 230, 0.5);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(244,239,230,0.5), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ── SECTION SHARED ──────────────────────────────── */
+    section { padding: 7rem 5vw; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--green-mid); }
+
+    .section-intro {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 640px;
+      line-height: 1.85;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1.5rem 0 2.5rem;
+      border-radius: 2px;
+    }
+
+    /* ── FORMAT SECTION ──────────────────────────────── */
+    .format { background: var(--green-deep); }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .format-visual {
+      position: relative;
+      height: 520px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .format-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .format-visual-badge {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      background: var(--green-deep);
+      color: var(--white);
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius);
+      max-width: 220px;
+    }
+
+    .format-visual-badge strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .format-visual-badge span {
+      font-size: 0.78rem;
+      color: rgba(244, 239, 230, 0.75);
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .format .section-label { color: var(--gold); }
+    .format .section-title { color: var(--white); }
+    .format .section-title em { color: var(--gold-light); }
+    .format .section-intro { color: rgba(244, 239, 230, 0.8); max-width: 640px; }
+    .format .divider { background: var(--gold); }
+
+    .format-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .pillar {
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      border-top: 3px solid var(--gold);
+    }
+
+    .pillar h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--stone);
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar p {
+      font-size: 0.85rem;
+      color: rgba(244, 239, 230, 0.7);
+      line-height: 1.6;
+    }
+
+    /* ── THEME SECTION ───────────────────────────────── */
+    .theme {
+      background: var(--stone);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme .section-label { color: var(--gold); }
+    .theme .section-title { color: var(--text-dark); }
+    .theme .section-title em { color: var(--green-mid); }
+    .theme .divider { background: var(--gold); }
+
+    .theme-grid {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .theme-text { color: var(--text-mid); line-height: 1.85; }
+
+    .mehr-lesen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.75rem;
+      background: none;
+      border: 1px solid rgba(184, 150, 90, 0.6);
+      color: var(--green-deep);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mehr-lesen-btn:hover {
+      background: rgba(184, 150, 90, 0.15);
+      border-color: var(--gold);
+    }
+
+    .mehr-lesen-btn .arrow {
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+
+    .mehr-lesen-btn.open .arrow { transform: rotate(180deg); }
+
+    .theme-detail {
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.5s ease, padding 0.4s ease;
+    }
+
+    .theme-detail.open {
+      max-height: 2000px;
+      padding-top: 3rem;
+    }
+
+    .theme-detail-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      border-top: 1px solid rgba(184, 150, 90, 0.2);
+      padding-top: 3rem;
+    }
+
+    .theme-detail-text { color: var(--text-mid); line-height: 1.85; }
+    .theme-detail-text p { margin-bottom: 1.25rem; }
+    .theme-detail-text p:last-child { margin-bottom: 0; }
+
+    .theme-detail-text ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .theme-detail-text ul li {
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--gold);
+      color: var(--text-mid);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .theme-detail-text ul li strong {
+      display: block;
+      color: var(--text-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .video-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .video-wrap {
+      background: var(--stone-dark);
+      border: 1px solid var(--stone-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .video-wrap video {
+      width: 100%;
+      display: block;
+    }
+
+    .video-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      padding: 0.75rem 1rem;
+    }
+
+    .yt-thumb {
+      display: block;
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+
+    .yt-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .yt-thumb:hover img { transform: scale(1.03); }
+
+    .yt-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+      color: white;
+      font-size: 2.5rem;
+      transition: background 0.2s;
+    }
+
+    .yt-thumb:hover .yt-play { background: rgba(0,0,0,0.5); }
+
+    .theme-questions {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .question-card {
+      background: var(--white);
+      border: 1px solid var(--stone-dark);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      color: var(--text-mid);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      transition: background 0.2s;
+    }
+
+    .question-card:hover { background: var(--stone-dark); }
+
+    .question-card .q-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .theme-detail-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    /* ── REFERENTEN ──────────────────────────────────── */
+    .referenten { background: var(--white); }
+
+    .referenten-intro {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+
+    .referenten-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .referent-card {
+      background: var(--stone);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .referent-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(27, 58, 45, 0.12);
+    }
+
+    .referent-image {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      filter: grayscale(20%);
+      display: block;
+    }
+
+    .referent-image-placeholder {
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-deep) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .referent-initials {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: rgba(244, 239, 230, 0.4);
+      letter-spacing: 0.05em;
+    }
+
+    .referent-body {
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    .referent-role {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .referent-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      margin-bottom: 0.25rem;
+    }
+
+    .referent-title {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .referent-divider {
+      width: 32px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .referent-bio {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .referent-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: var(--stone-dark);
+      color: var(--green-mid);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 2px;
+    }
+
+    /* ── TAGLINE ─────────────────────────────────────── */
+    .tagline-section {
+      background: var(--stone);
+      text-align: center;
+      padding: 6rem 5vw;
+    }
+
+    .tagline-section blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--green-deep);
+      max-width: 760px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.4;
+    }
+
+    .tagline-section cite {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    /* ── CTA ─────────────────────────────────────────── */
+    .cta-section {
+      background: var(--green-deep);
+      text-align: center;
+      padding: 8rem 5vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('Hagan.jpeg') center/cover no-repeat;
+      opacity: 0.12;
+    }
+
+    .cta-inner { position: relative; }
+
+    .cta-section .section-label { color: var(--gold); text-align: center; }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .cta-section p {
+      color: rgba(244, 239, 230, 0.75);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .cta-details {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-detail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .cta-detail-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cta-detail-value {
+      font-size: 1rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: #0F1E30;
+      color: rgba(244, 239, 230, 0.55);
+      padding: 3rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: rgba(244, 239, 230, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--gold); }
+
+    .footer-logo img {
+      height: 32px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+
+      .format-grid,
+      .theme-grid,
+      .referenten-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .format-visual { height: 360px; }
+
+      .format-pillars { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-meta { gap: 1.5rem; }
+      .format-pillars { grid-template-columns: 1fr; }
+      .cta-details { gap: 1.5rem; }
+    }
+
+    /* ── HERO PROMO INLINE (nur mobil) ──────────────── */
+    .hero-promo-inline {
+      display: none;
+      margin-top: 1.5rem;
+      background: var(--gold);
+      color: var(--green-deep);
+      border-radius: 4px;
+      padding: 0.9rem 1.25rem;
+      max-width: 260px;
+    }
+
+    .hero-promo-inline .hero-promo-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      opacity: 0.75;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-promo-inline .hero-promo-main {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--green-deep);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-promo-inline .hero-promo-sub {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--green-deep);
+      opacity: 0.8;
+    }
+
+    /* ── HERO PROMO BADGE ────────────────────────────── */
+    .hero-promo {
+      position: absolute;
+      top: 7rem;
+      right: 5vw;
+      background: var(--gold);
+      color: var(--green-deep);
+      border-radius: 4px;
+      padding: 1.25rem 1.75rem;
+      max-width: 220px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      transform: rotate(2deg);
+    }
+
+    .hero-promo-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      opacity: 0.75;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-promo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--green-deep);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-promo-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--green-deep);
+      opacity: 0.8;
+    }
+
+    /* ── MYSTERY REFERENT ────────────────────────────── */
+    .referenten-mystery {
+      max-width: 580px;
+      margin: 3rem auto 0;
+    }
+
+    .referent-card-mystery {
+      background: var(--green-deep);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .referent-card-mystery:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(27, 58, 45, 0.2);
+    }
+
+    .mystery-image {
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(135deg, #5a5a5a 0%, #8a8a8a 50%, #5a5a5a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mystery-icon {
+      font-size: 5rem;
+      opacity: 0.25;
+      filter: grayscale(1);
+    }
+
+    .mystery-question {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .mystery-body {
+      padding: 2rem 2.5rem 2.5rem;
+    }
+
+    .mystery-role {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .mystery-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+
+    .mystery-title {
+      font-size: 0.9rem;
+      color: rgba(244, 239, 230, 0.6);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .mystery-divider {
+      width: 32px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 1.25rem;
+    }
+
+    .mystery-bio {
+      font-size: 0.9rem;
+      color: rgba(244, 239, 230, 0.75);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .mystery-tag {
+      display: inline-block;
+      background: rgba(184, 150, 90, 0.15);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 2px;
+      border: 1px solid rgba(184, 150, 90, 0.3);
+      margin: 0.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-promo { display: none; }
+      .hero-promo-inline {
+        display: block;
+        max-width: 100%;
+        margin-top: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo"><img src="Gipfeldialog-Logo-XL.png" alt="Gipfeldialog Altaussee" /></a>
+    <ul>
+      <li><a href="#format">Das Format</a></li>
+      <li><a href="#thema">Das Thema</a></li>
+      <li><a href="#referenten">Die Referenten</a></li>
+      <li><a href="#anmeldung" class="nav-cta">Anmelden</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-promo">
+      <div class="hero-promo-label">Neu in 2026</div>
+      <div class="hero-promo-main">3 Referenten statt den üblichen 2</div>
+      <div class="hero-promo-sub">Nur limitierte Plätze verfügbar</div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">Gipfeldialog Altaussee 2026</div>
+      <h1>Wer weiterkommen will,<br><em>muss tiefer gehen.</em></h1>
+      <p class="hero-sub">
+        Ein dreitägiges Bergseminar für Menschen, die innehalten, reflektieren
+        und ihren Horizont erweitern wollen – in der einzigartigen Welt des Salzkammerguts.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Datum</span>
+          <span class="hero-meta-value">15. – 18. Oktober 2026</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Ort</span>
+          <span class="hero-meta-value">Altaussee, Österreich</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#anmeldung" class="btn btn-primary">Jetzt anmelden</a>
+        <a href="#thema" class="btn btn-outline">Das diesjährige Thema</a>
+      </div>
+      <div class="hero-promo-inline">
+        <div class="hero-promo-label">Nur noch wenige Plätze</div>
+        <div class="hero-promo-main">Jetzt einen der letzten Plätze sichern</div>
+        <div class="hero-promo-sub">Begrenzt auf 15 Teilnehmende</div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- THEME -->
+  <section class="theme" id="thema">
+    <div class="theme-grid">
+      <div>
+        <p class="section-label">Das Thema 2026</p>
+        <h2 class="section-title">Abwarten ist<br><em>keine Strategie!</em></h2>
+        <div class="divider"></div>
+        <p class="theme-text">
+          Wie erkenne ich relevante Trends und übersetze sie in konkrete Entscheidungen?
+        </p>
+        <br />
+        <p class="theme-text">
+          Erlebe, wie du Marktveränderungen frühzeitig erkennst und in strategische Entscheidungen
+          übersetzt. Lerne, wie du Trends aus Sicht deiner Kunden denkst – mit dem Verständnis,
+          was Menschen emotional antreibt und wie daraus echte Relevanz im Markt entsteht.
+        </p>
+        <br />
+        <p class="theme-text">
+          Nutze diese exklusive Gelegenheit, dein Unternehmen fit für die Zukunft zu machen –
+          bevor es die anderen tun.
+        </p>
+        <button class="mehr-lesen-btn" onclick="toggleDetail(this)">
+          Mehr lesen <span class="arrow">&#8964;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MEHR LESEN DETAIL -->
+    <div class="theme-detail" id="theme-detail">
+      <div class="theme-detail-inner">
+        <div>
+          <p class="theme-detail-text" style="margin-bottom:1.25rem;">
+            Märkte werden nicht von den Schnellsten gewonnen, sondern von denen, die früher als
+            andere verstehen, was Menschen wirklich bewegt. Wer wartet, bis ein Trend offensichtlich
+            ist, ist bereits zu spät. Wer ihn frühzeitig liest, setzt die Regeln – für alle anderen.
+          </p>
+          <p class="theme-detail-text" style="margin-bottom:1.25rem;">
+            Genau hier setzt der diesjährige Gipfeldialog an. Von den Besten lernen:
+          </p>
+          <div class="theme-detail-text">
+            <ul>
+              <li>
+                <strong>Andreas Schulten – Gründer von D.vision Trendconsulting</strong>
+                Er zeigt, wie Unternehmen relevante Entwicklungen frühzeitig erkennen und in
+                konkrete Entscheidungen übersetzen. Sein Ansatz: Trends aus Sicht des Konsumenten
+                denken – mit der Frage, was Menschen emotional triggert und wie daraus Relevanz
+                im Markt entsteht.
+              </li>
+              <li>
+                <strong>Dr. Martin Rost – Agility Lab, Universität Stuttgart</strong>
+                Impulsgeber für flexible Formen der Zusammenarbeit und partizipative
+                Workshopmethoden. Er zeigt, wie aus Trenderkenntnissen mit der Kreativmethode
+                LEGO&#174; SERIOUS PLAY&#174; Ziele und Handlungsoptionen für Teams und
+                Organisationen abgeleitet werden können.
+              </li>
+            </ul>
+          </div>
+          <p class="theme-detail-text" style="margin-top:1.25rem;">
+            Erlebe beim Gipfeldialog in Altaussee, wie echte Zukunftsfähigkeit nicht durch
+            Optimierung des Bestehenden entsteht, sondern durch ein tiefes Verständnis
+            gesellschaftlicher, kultureller und emotionaler Entwicklungen – und deren
+            konsequente Umsetzung.
+          </p>
+          <a href="#anmeldung" class="btn btn-primary" style="margin-top:2rem; display:inline-flex;">
+            Jetzt anmelden
+          </a>
+        </div>
+        <div class="video-block">
+          <div class="video-wrap">
+            <div class="video-label">Andreas Schulten im Kurzinterview</div>
+            <a href="https://www.youtube.com/watch?v=htj7_iK-InY" target="_blank" class="yt-thumb">
+              <img src="https://img.youtube.com/vi/htj7_iK-InY/maxresdefault.jpg" alt="Andreas Schulten im Kurzinterview" />
+              <div class="yt-play">&#9654;</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENTEN -->
+  <section class="referenten" id="referenten">
+    <div class="referenten-intro">
+      <p class="section-label">Die Referenten 2026</p>
+      <h2 class="section-title">Keine Distanz-Redner.<br><em>Dialog-Partner.</em></h2>
+      <div class="divider"></div>
+      <p class="section-intro">
+        Unsere Referenten prägen den öffentlichen Diskurs zu ihren Kernthemen. Im Gipfeldialog
+        begegnen sie den Teilnehmenden auf Augenhöhe – als Impulsgeber, Sparringspartner
+        und Mitdenkende.
+      </p>
+    </div>
+    <div class="referenten-grid">
+
+      <!-- Referent 1 -->
+      <div class="referent-card">
+        <img class="referent-image" src="schulten-profilbild.jpg.webp" alt="Andreas Schulten" />
+        <div class="referent-body">
+          <div class="referent-role">Referent</div>
+          <div class="referent-name">Andreas Schulten</div>
+          <div class="referent-title">Gründer D.vision Trendconsulting – Übersetzer zwischen Konsumentenwelt, Kultur und unternehmerischer Strategie</div>
+          <div class="referent-divider"></div>
+          <p class="referent-bio">
+            Als strategischer Trendberater und Gründer von <a href="http://www.dvision-trends.de" target="_blank" style="color:var(--green-mid);">D.vision Trendconsulting</a>
+            hat er über 25 Jahre lang eine klare Mission verfolgt: Trends nicht nur zu beobachten,
+            sondern sie emotional greifbar und entscheidungsrelevant zu machen. Seine Leidenschaft
+            dafür begann früh – bereits während seines Fashion-Design-Studiums entwickelte er den
+            Trendbereich der damals weltweit größten Menswear-Messe.
+          </p>
+          <p class="referent-bio">
+            Es folgten über zehn Jahre in der Industrie – als Product Manager und Fashion Director
+            für internationale Marken wie Karl Lagerfeld, Aigner und Windsor. Diese operative
+            Erfahrung prägte seinen ganzheitlichen Blick auf Märkte: von der ersten Idee bis zur
+            tatsächlichen Wirkung beim Konsumenten.
+          </p>
+          <p class="referent-bio">
+            Als Impulsgeber beim Gipfeldialog gewährt Schulten einzigartige Einblicke in die Kunst
+            der strategischen Trendarbeit. Wie erkennen Unternehmen relevante Entwicklungen, bevor
+            sie offensichtlich werden? Was triggert Konsumenten wirklich emotional – und wie lässt
+            sich daraus Marktstrategie machen? Seine Antworten verbinden Entwicklungen aus Kunst,
+            Musik, Fashion und Gesellschaft direkt mit unternehmerischer Praxis.
+          </p>
+          <p class="referent-bio">
+            In einer von Social Media geprägten Welt, in der Ästhetik, Emotion und Geschwindigkeit
+            über Relevanz entscheiden, schafft sein 360°-Ansatz Orientierung – und
+            Entscheidungssicherheit für Unternehmen, die nicht folgen, sondern führen wollen.
+          </p>
+          <p class="referent-bio">
+            Menschen kaufen heute nicht mehr nur Produkte oder Dienstleistungen – sie kaufen
+            Zugehörigkeit, Haltung und Gefühl. Welche Trends erzeugen wirklich Aufmerksamkeit?
+            Und wie verändert das die Art, wie Unternehmen künftig denken müssen?
+          </p>
+          <p class="referent-bio" style="font-style:italic; color:var(--green-mid); font-weight:500;">
+            „Was Kunden morgen fühlen, wollen und brauchen – wird heute schon entschieden."
+          </p>
+          <div class="referent-tags">
+            <span class="tag">Trendforschung</span>
+            <span class="tag">Strategieberatung</span>
+            <span class="tag">Consumer Insights</span>
+            <span class="tag">360°-Marktperspektive</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referent 2 -->
+      <div class="referent-card">
+        <img class="referent-image" src="Rost-2023-Ausschnitt.jpg" alt="Dr. Martin Rost" style="object-position: center 30%; filter: grayscale(100%);" />
+        <div class="referent-body">
+          <div class="referent-role">Referent</div>
+          <div class="referent-name">Dr. Martin Rost</div>
+          <div class="referent-title">Agility Lab, Universität Stuttgart – Impulsgeber für flexible Formen der Zusammenarbeit</div>
+          <div class="referent-divider"></div>
+          <p class="referent-bio">
+            Dr. Martin Rost ist Impulsgeber für flexible Formen der Zusammenarbeit und partizipative
+            Workshopmethoden im Agility Lab der Universität Stuttgart. Seit über 20 Jahren begleitet
+            er Menschen und Organisationen in Entwicklungs- und Veränderungssituationen und verbindet
+            dabei wissenschaftliche Fundierung mit praxisnaher Organisationsentwicklung.
+          </p>
+          <p class="referent-bio">
+            Auf Basis seiner Promotion in Organisations- und Wirtschaftspsychologie sowie seiner
+            langjährigen Forschung zur Organisationsentwicklung gestaltet er Ansätze, die die
+            Fähigkeit von Organisationen stärken, Trends zu erkennen und sich flexibel an neue
+            Anforderungen anzupassen.
+          </p>
+          <p class="referent-bio">
+            Sein Fokus liegt darauf, wie aus Erkenntnissen über aktuelle Trends konkrete Visionen,
+            Strategien und Handlungsoptionen entstehen können. Für Teams, Organisationen und die
+            persönliche Entwicklung. Als Certified Facilitator für die LEGO&#174; SERIOUS PLAY&#174;
+            Methode – ausgebildet von Miterfinder Robert Rasmussen in Kopenhagen – leitet er Teams
+            spielerisch zu konkreten Handlungsoptionen.
+          </p>
+          <p class="referent-bio">
+            Martin war bereits 2023 selbst Teilnehmer beim Gipfeldialog und kennt damit beide Seiten
+            des Formats – den Impuls und die Weiterentwicklung in die Praxis. Genau diese Verbindung
+            bringt er nun als Referent ein. Mit der Kreativmethode LEGO&#174; SERIOUS PLAY&#174;
+            schafft er einen Rahmen, in dem abstrakte Trends und Gedanken greifbar werden. Aus
+            gemeinsamen Denk- und Bauprozessen entstehen konkrete Ideen für persönliche und
+            unternehmerische Entwicklung – und damit die Grundlage dafür, dass aus Perspektiven
+            echte Handlungsfähigkeit wird.
+          </p>
+          <p class="referent-bio">
+            Mit LEGO&#174; SERIOUS PLAY&#174; zeigt er dir, wie der Zugang zur Kreativität aller
+            Beteiligten gelingt, unabhängig von Hierarchie, Lautstärke oder rhetorischen Fähigkeiten.
+            Neue Perspektiven und Ideen entstehen dabei nicht nur im Kopf – sondern direkt vor den
+            eigenen Augen. Gedanken werden sichtbar, Ideen greifbar und Perspektiven entstehen,
+            die in klassischen Diskussionen oft verborgen bleiben.
+          </p>
+          <div class="referent-tags">
+            <span class="tag">LEGO&#174; Serious Play&#174;</span>
+            <span class="tag">Agile Zusammenarbeit</span>
+            <span class="tag">Organisationsentwicklung</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mystery Referent -->
+      <div class="referenten-mystery" style="grid-column: 1 / -1; max-width: 580px; margin: 0 auto; width: 100%;">
+        <div class="referent-card-mystery">
+          <div class="mystery-image">
+            <span class="mystery-question">?</span>
+          </div>
+          <div class="mystery-body">
+            <div class="mystery-role">Überraschungs-Referent</div>
+            <div class="mystery-name">Wird vor Ort enthüllt</div>
+            <div class="mystery-title">Ein Name. Eine Begegnung. Ein Moment, der bleibt.</div>
+            <div class="mystery-divider"></div>
+            <p class="mystery-bio">
+              Er wird mit den Emotionen der Teilnehmenden spielen, neue Perspektiven eröffnen
+              und die Atmosphäre dieses Jahres auf ein völlig neues Niveau anheben. Wer er ist,
+              bleibt bis zum ersten Abend in Altaussee ein Geheimnis.
+            </p>
+            <p class="mystery-bio">
+              Nur so viel: Er ist bekannt. Er ist unerwartet. Und er wird unvergessen bleiben.
+            </p>
+            <span class="mystery-tag">Überraschung</span>
+            <span class="mystery-tag">Emotion</span>
+            <span class="mystery-tag">Nur vor Ort</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FORMAT -->
+  <section class="format" id="format">
+    <div class="format-grid">
+      <div class="format-visual">
+        <img
+          src="Gipfel-im-Schnee.jpeg"
+          alt="Altaussee Bergwelt"
+        />
+        <div class="format-visual-badge">
+          <strong>Loser</strong>
+          <span>Salzkammergut, Österreich</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">Das Format</p>
+        <h2 class="section-title">Kein Seminar.<br><em>Ein Dialog.</em></h2>
+        <div class="divider"></div>
+        <p class="section-intro">
+          Der Gipfeldialog ist mehr als eine Weiterbildung. Er ist ein bewusster Rückzug aus dem
+          Alltag – ein Raum für tiefe Gespräche, kraftvolle Impulse und die transformierende
+          Energie der Bergwelt. Eine Begegnung, die bleibt.
+        </p>
+        <div class="format-pillars">
+          <div class="pillar">
+            <h4>Die Bergwelt</h4>
+            <p>Die Natur ist aktiver Teil des Seminars – kein Hintergrund, sondern Mitgestalterin.</p>
+          </div>
+          <div class="pillar">
+            <h4>Der Dialog</h4>
+            <p>Unsere Referenten sind Dialog-Partner, keine Distanz-Redner.</p>
+          </div>
+          <div class="pillar">
+            <h4>Die Reflexion</h4>
+            <p>Innehalten, hinterfragen und den eigenen Blickwinkel neu justieren.</p>
+          </div>
+          <div class="pillar">
+            <h4>Die Gemeinschaft</h4>
+            <p>Offen, neugierig und mit dem Willen, wirklich weiterzukommen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAGLINE -->
+  <div class="tagline-section">
+    <blockquote>
+      „Im Dialog liegt die Kraft, Perspektiven zu erweitern und Veränderungen möglich zu machen."
+    </blockquote>
+    <cite>Prof. Dr. Peter Steinhoff – Initiator des Gipfeldialogs</cite>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section" id="anmeldung">
+    <div class="cta-inner">
+      <p class="section-label">Jetzt sichern</p>
+      <h2>Ihr Platz am Gipfel.<br>Oktober 2026.</h2>
+      <p>
+        Nur 15 Plätze. Für Menschen, die bereit sind, innezuhalten,
+        zu hinterfragen und wirklich weiterzukommen.
+      </p>
+      <div class="cta-details">
+        <div class="cta-detail">
+          <span class="cta-detail-label">Datum</span>
+          <span class="cta-detail-value">15. – 18. Oktober 2026</span>
+        </div>
+        <div class="cta-detail">
+          <span class="cta-detail-label">Ort</span>
+          <span class="cta-detail-value">Altaussee, Österreich</span>
+        </div>
+        <div class="cta-detail">
+          <span class="cta-detail-label">Plätze</span>
+          <span class="cta-detail-value">Begrenzt auf 15</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="mailto:info@gipfeldialog-altaussee.org" class="btn btn-primary">
+          Anfrage senden
+        </a>
+        <a href="https://www.gipfeldialog-altaussee.org/organisatorisches/" class="btn btn-outline" target="_blank">
+          Organisatorisches
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo"><img src="Gipfeldialog-Logo-XL.png" alt="Gipfeldialog Altaussee" /></span>
+    <div class="footer-links">
+      <a href="https://www.gipfeldialog-altaussee.org/impressum/" target="_blank">Impressum</a>
+      <a href="https://www.gipfeldialog-altaussee.org" target="_blank">Zur Hauptseite</a>
+      <a href="mailto:info@gipfeldialog-altaussee.org">info@gipfeldialog-altaussee.org</a>
+    </div>
+    <span>© 2026 Gipfeldialog Altaussee</span>
+  </footer>
+
+  <script>
+    function toggleDetail(btn) {
+      const detail = document.getElementById('theme-detail');
+      const isOpen = detail.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.innerHTML = isOpen
+        ? 'Weniger lesen <span class="arrow" style="transform:rotate(180deg); display:inline-block;">&#8964;</span>'
+        : 'Mehr lesen <span class="arrow">&#8964;</span>';
+    }
+  </script>
+</body>
+</html>
